@@ -1,0 +1,24 @@
+name: CI Matrix Workflow
+
+on:
+  workflow_call:
+
+jobs:
+  matrix-job:
+    name: CI Results
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [18, 20, 22]
+    steps:
+      - name: Kloniraj go kodot
+        uses: actions/checkout@v4
+
+      - name: Postavi Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Proveri verzija
+        run: node --version
